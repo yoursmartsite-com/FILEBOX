@@ -1,12 +1,17 @@
 {
-  "name": "GameCharge - شحن الألعاب",
-  "short_name": "GameCharge",
+  "id": "./",
+  "name": "Elite Top-Up | شحن الألعاب",
+  "short_name": "Elite Top-Up",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "description": "متجر شحن Silkroad Online وPUBG Mobile"
+  "orientation": "portrait-primary",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "description": "متجر Elite Top-Up لشحن PHARAOH SRO وPUBG Mobile",
+  "icons": [
+    { "src": "./pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
 }
