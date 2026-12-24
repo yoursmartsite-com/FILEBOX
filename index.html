@@ -214,6 +214,7 @@ onAuthStateChanged(auth,async u=>{
   try{const token=await getIdTokenResult(u);isAdmin=u.uid===ADMIN_UID||u.email===OWNER_EMAIL||token.claims.zeinRahafStoreAdmin===true;}
   catch(e){isAdmin=u.uid===ADMIN_UID||u.email===OWNER_EMAIL;}
   if(isAdmin){
+   get(ref(db,'gameCharge/catalog')).then(snapshot=>{const current=snapshot.val()||{};if(current.pubgPriceRevision!=='midasbuy-eg-2026-12-plus10-whole'){const pubg=Object.fromEntries(defaults.pubg.map(p=>[p.id,p]));return update(ref(db,'gameCharge/catalog'),{pubg,pubgPriceRevision:'midasbuy-eg-2026-12-plus10-whole'}).then(()=>toast('تم تحديث أسعار ببجي بالأرقام الصحيحة'));}}).catch(e=>toast('تعذر مزامنة أسعار ببجي: '+friendly(e)));
    // تم إخفاء رسالة اتصال Firebase وتأكيد صلاحية الإدارة من واجهة المستخدم.
    addAdminNav();
    $('adminNav').hidden=false;
