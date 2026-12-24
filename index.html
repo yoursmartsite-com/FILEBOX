@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769ff"><meta name="description" content="FileBox — ارفع ملفاتك وشاركها بسهولة">
+<link rel="manifest" href="manifest.webmanifest">
+<title>FileBox — ملفاتك في مكان واحد</title>
+<style>
+:root{--blue:#1769ff;--ink:#172033;--muted:#718096;--line:#e8edf5;--bg:#f5f8ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1080px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:900;color:var(--blue);letter-spacing:-1px}.brand span{color:#1d2940}.nav small{color:var(--muted)}main{max-width:1000px;margin:38px auto;padding:0 18px}.hero{text-align:center;margin-bottom:28px}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 12px}.hero p{color:var(--muted);line-height:1.8;margin:0}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 12px 35px #16366d0b}.drop{border:2px dashed #b9cdf8;border-radius:18px;background:#f8faff;text-align:center;padding:35px 15px;cursor:pointer;transition:.2s}.drop:hover,.drop.drag{border-color:var(--blue);background:#f0f5ff}.cloud{font-size:42px}.drop h2{font-size:20px;margin:12px 0 7px}.drop p{color:var(--muted);font-size:14px;margin:0 0 18px}.btn{border:0;border-radius:12px;padding:12px 20px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;font-size:15px}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.alt{background:#edf3ff;color:var(--blue)}.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 2px 12px;color:var(--muted);font-size:13px}.file{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}.file:last-child{border:0}.fileicon{width:42px;height:42px;border-radius:12px;background:#edf3ff;display:grid;place-items:center;font-size:20px}.fname{font-weight:bold;overflow-wrap:anywhere}.fsize{font-size:12px;color:var(--muted);margin-top:5px}.fileinfo{flex:1;min-width:0}.remove{border:0;background:#fff0f0;color:#d33;border-radius:9px;padding:8px 10px;cursor:pointer}.status{padding:12px 14px;border-radius:12px;background:#fff8e8;color:#805900;font-size:13px;line-height:1.7;margin-top:18px}.empty{text-align:center;color:var(--muted);padding:22px}.foot{text-align:center;color:#98a2b3;font-size:12px;padding:25px}.hidden{display:none!important}@media(max-width:560px){main{margin:25px auto}.panel{padding:15px}.drop{padding:27px 10px}.nav{padding:13px 16px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">File<span>Box</span></div><small>مساحة ملفاتك السهلة</small></div></header>
+<main>
+<section class="hero"><h1>ملفاتك في مكان واحد</h1><p>ارفع ملفاتك، نظمها، وشاركها بسهولة — من أي جهاز وفي أي وقت.</p></section>
+<section class="panel">
+<div class="drop" id="drop"><div class="cloud">☁️</div><h2>اسحب ملفاتك هنا</h2><p>أو اختار الملفات من جهازك للبدء</p><button class="btn" id="pick">اختيار الملفات</button><input id="input" type="file" multiple class="hidden"></div>
+<div class="meta"><strong>ملفاتك المختارة</strong><span id="count">0 ملف</span></div>
+<div id="files"><div class="empty">لم تختر أي ملفات حتى الآن</div></div>
+<div class="status" id="notice">هذه نسخة الواجهة الأولية. الملفات المختارة تظهر على جهازك فقط؛ تفعيل الرفع السحابي وروابط المشاركة يحتاج ربط خدمة التخزين الآمن (Cloudflare R2) بالخادم.</div>
+</section>
+<div class="foot">© <span id="year"></span> FileBox · ملفاتك تستحق مكانًا آمنًا</div>
+</main>
+<script>
+const input=document.getElementById('input'),drop=document.getElementById('drop'),filesEl=document.getElementById('files'),count=document.getElementById('count');let chosen=[];
+const fmt=n=>n<1024? n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
+function render(){count.textContent=chosen.length+' ملف';if(!chosen.length){filesEl.innerHTML='<div class="empty">لم تختر أي ملفات حتى الآن</div>';return}filesEl.innerHTML='';chosen.forEach((f,i)=>{const row=document.createElement('div');row.className='file';const ic=document.createElement('div');ic.className='fileicon';ic.textContent=f.type.startsWith('image/')?'🖼️':f.type.startsWith('video/')?'🎬':f.type.includes('pdf')?'📕':'📄';const info=document.createElement('div');info.className='fileinfo';const name=document.createElement('div');name.className='fname';name.textContent=f.name;const size=document.createElement('div');size.className='fsize';size.textContent=fmt(f.size);info.append(name,size);const del=document.createElement('button');del.className='remove';del.textContent='إزالة';del.onclick=()=>{chosen.splice(i,1);render()};row.append(ic,info,del);filesEl.append(row)})}
+function add(list){for(const f of list){if(!chosen.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))chosen.push(f)}render()}
+document.getElementById('pick').onclick=e=>{e.stopPropagation();input.click()};drop.onclick=e=>{if(e.target.id!=='pick')input.click()};input.onchange=()=>{add(input.files);input.value=''};drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');add(e.dataTransfer.files)};document.getElementById('year').textContent=new Date().getFullYear();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
