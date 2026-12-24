@@ -1,4 +1,4 @@
-const CACHE='elite-topup-pwa-v6';
+const CACHE='elite-topup-pwa-v7';
 const CORE=['./','./index.html','./manifest.webmanifest','./pwa-icon.svg','./logo.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
