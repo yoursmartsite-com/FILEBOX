@@ -190,7 +190,7 @@ onAuthStateChanged(auth,async u=>{
   try{const token=await getIdTokenResult(u);isAdmin=u.uid===ADMIN_UID||u.email===OWNER_EMAIL||token.claims.zeinRahafStoreAdmin===true;}
   catch(e){isAdmin=u.uid===ADMIN_UID||u.email===OWNER_EMAIL;}
   if(isAdmin){
-   notice('متصل بمشروع ZEIN & RAHAF ✓ صلاحية الإدارة مفعّلة.');
+   // تم إخفاء رسالة اتصال Firebase وتأكيد صلاحية الإدارة من واجهة المستخدم.
    addAdminNav();
    $('adminNav').hidden=false;
    $('adminLoginBtn').textContent='🛡️ لوحة الإدارة';
