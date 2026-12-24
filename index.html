@@ -149,8 +149,9 @@ window.customerAuthUI=()=>{if(user){$('modalTitle').textContent='حسابي';$('
 function adminLoginUI(){
  if(isAdmin){tab('admin');return;}
  $('modalTitle').textContent='دخول الإدارة';
- $('modalContent').innerHTML='<div class="field"><label>البريد الإلكتروني الإداري</label><input id="adminEmail" type="email" autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input id="adminPass" type="password" autocomplete="current-password"></div><button class="btn" id="adminLogin" style="width:100%;margin-top:10px">دخول الإدارة</button>';
+ $('modalContent').innerHTML='<div class="field"><label>البريد الإلكتروني الإداري</label><input id="adminEmail" type="email" autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input id="adminPass" type="password" autocomplete="current-password"></div><button class="btn" id="adminLogin" style="width:100%;margin-top:10px">دخول الإدارة</button><button class="btn ghost" id="adminReset" style="width:100%;margin-top:8px">نسيت كلمة المرور؟</button><p class="muted" id="adminResetMsg"></p>';
  $('modalBg').classList.add('show');
+ $('adminReset').onclick=async()=>{const email=$('adminEmail').value.trim();if(!email){$('adminResetMsg').textContent='اكتب البريد الإلكتروني أولاً.';return;}const reset=$('adminReset');reset.disabled=true;try{await sendPasswordResetEmail(auth,email);$('adminResetMsg').textContent='تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.';}catch(e){$('adminResetMsg').textContent=e.code==='auth/user-not-found'?'لا يوجد حساب بهذا البريد.':friendly(e);}finally{reset.disabled=false;}};
  $('adminLogin').onclick=async()=>{
   const btn=$('adminLogin');btn.disabled=true;btn.textContent='جارٍ الدخول…';
   try{
