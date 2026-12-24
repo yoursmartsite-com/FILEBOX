@@ -98,7 +98,7 @@ function render(){
  function draw(game,target){
   const el=$(target);if(!el)return;
   const arr=catalog[game]||[];
-  el.innerHTML=arr.map(p=>'<article class="card"><div class="game-art"><img loading="lazy" src="'+(game==='silk'?'assets/pharaoh-silk.svg':'assets/pubg-uc.svg')+'" alt="لقطة حقيقية من لعبة '+(game==='silk'?'Silkroad Online':'PUBG Mobile')+'" onerror="this.style.display=\'none\'"></div><h3>'+esc(p.name)+'</h3><div class="bonus">'+esc(p.bonus||'')+'</div><div class="price">'+money(p.price)+'</div><button class="btn '+(game==='pubg'?'cyan':'')+'" data-game="'+game+'" data-id="'+esc(p.id)+'">إضافة للسلة</button></article>').join('')||'<p class="muted">لا توجد باقات.</p>';
+  el.innerHTML=arr.map(p=>'<article class="card"><div class="game-art"><img loading="lazy" src="'+(game==='silk'?'https://www.silkroadforever.com/events/attachments/1/a46b03f8-550e-11e9-9d47-1e417cf83002/b5f4447c-550e-11e9-a846-1e417cf83002.jpg':'https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc5/PUBG-Mobile-4.4-Heros-Crown-launches-May-12.jpg')+'" alt="لقطة حقيقية من لعبة '+(game==='silk'?'Silkroad Online':'PUBG Mobile')+'" onerror="this.style.display=\'none\'"></div><h3>'+esc(p.name)+'</h3><div class="bonus">'+esc(p.bonus||'')+'</div><div class="price">'+money(p.price)+'</div><button class="btn '+(game==='pubg'?'cyan':'')+'" data-game="'+game+'" data-id="'+esc(p.id)+'">إضافة للسلة</button></article>').join('')||'<p class="muted">لا توجد باقات.</p>';
   el.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>add(b.dataset.game,b.dataset.id));
  }
  draw('silk','silkGrid');draw('silk','homeSilk');draw('pubg','pubgGrid');draw('pubg','homePubg');
