@@ -72,7 +72,7 @@ import{getDatabase,ref,get,set,push,onValue,update}from'https://www.gstatic.com/
 const firebaseConfig={apiKey:"AIzaSyDDHhjq64f-fau6nkFJYiogiuYlRQFPDss",authDomain:"perfumes-12f57.firebaseapp.com",databaseURL:"https://perfumes-12f57-default-rtdb.europe-west1.firebasedatabase.app",projectId:"perfumes-12f57",storageBucket:"perfumes-12f57.firebasestorage.app",messagingSenderId:"204218273808",appId:"1:204218273808:web:1473df15998131a905fa95"};
 const ADMIN_UID='Isjbto8GuLdkyh0W5VDJSfYSZF43',OWNER_EMAIL='fibrahem865@gmail.com',app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
 const defaults={silk:[{id:'s50',name:'50 Silk',bonus:'باقة سيلك',price:325},{id:'s500',name:'500 Silk',bonus:'شحن سريع',price:3250},{id:'s1000',name:'1,000 Silk',bonus:'شحن سريع',price:6300},{id:'s2000',name:'2,000 Silk',bonus:'سعر تقديري',price:12600}],pubg:[{id:'p60',name:'60 UC',bonus:'شحن Player ID',price:55.99},{id:'p325',name:'325 UC',bonus:'شحن Player ID',price:284.99},{id:'p660',name:'660 UC',bonus:'الأكثر طلبًا',price:569.99},{id:'p1800',name:'1,800 UC',bonus:'شحن Player ID',price:1424.99},{id:'p3850',name:'3,850 UC',bonus:'باقة مميزة',price:2850.99},{id:'p8100',name:'8,100 UC',bonus:'أعلى باقة',price:5702.99}]};
-let catalog=JSON.parse(JSON.stringify(defaults)),cart=[],user=null,isAdmin=false;
+let catalog=JSON.parse(JSON.stringify(defaults)),cart=[],user=null,isAdmin=false,adminOpenAfterLogin=false;
 const $=id=>document.getElementById(id),money=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2})+' ج.م';
 let toastTimer=null;
 function toast(s){const el=$('toast');if(!el)return;el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -153,8 +153,8 @@ function adminLoginUI(){
  $('modalBg').classList.add('show');
  $('adminLogin').onclick=async()=>{
   const btn=$('adminLogin');btn.disabled=true;btn.textContent='جارٍ الدخول…';
-  try{await signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPass').value);closeModal();toast('تم تسجيل دخول الإدارة');tab('admin');}
-  catch(e){toast('فشل الدخول: '+friendly(e));}
+  try{adminOpenAfterLogin=true;await signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPass').value);toast('تم التحقق من بيانات الدخول…');}
+  catch(e){adminOpenAfterLogin=false;toast('فشل الدخول: '+friendly(e));}
   finally{btn.disabled=false;btn.textContent='دخول الإدارة';}
  };
 }
@@ -186,10 +186,12 @@ onAuthStateChanged(auth,async u=>{
    $('adminNav').hidden=false;
    $('adminLoginBtn').textContent='🛡️ لوحة الإدارة';
    if(currentTab==='admin')loadAdminOrders();
+   if(adminOpenAfterLogin){adminOpenAfterLogin=false;closeModal();tab('admin');}
   }else{
    if($('adminNav'))$('adminNav').hidden=true;
    $('adminLoginBtn').textContent='🔐 الإدارة';
    notice('تم تسجيل الدخول ✓ متجر Elite Top-Up متصل بالسحابة.');
+   if(adminOpenAfterLogin){adminOpenAfterLogin=false;closeModal();toast('تم تسجيل الدخول، لكن هذا الحساب غير مضاف كمدير.');}
    if(currentTab==='admin')showTab('home');
   }
   renderShowcase();
