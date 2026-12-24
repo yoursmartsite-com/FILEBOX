@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".48" stop-color="#f5b942"/><stop offset="1" stop-color="#b96b08"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="#07090f"/>
+<rect x="15" y="15" width="482" height="482" rx="98" fill="none" stroke="url(#g)" stroke-width="12"/>
+<path d="M126 185 160 98l74 62 76-84 76 84 74-62 34 87-42 22H168z" fill="url(#g)"/>
+<path d="M164 225h184v28H164z" fill="url(#g)"/>
+<g transform="translate(132 202)" fill="#10141c" stroke="url(#g)" stroke-width="15"><path d="M55 48Q26 48 32 82l14 70q6 28 35 13l44-28h78l44 28q29 15 35-13l14-70q6-34-23-34z"/><path d="M94 69v57M65 98h58" stroke-linecap="round"/><circle cx="239" cy="88" r="10" fill="#f5b942"/><circle cx="269" cy="117" r="10" fill="#f5b942"/></g>
+<text x="256" y="408" fill="url(#g)" font-family="Arial,sans-serif" font-size="54" font-weight="900" text-anchor="middle">ELITE</text>
+<text x="256" y="460" fill="#fff" font-family="Arial,sans-serif" font-size="40" font-weight="900" text-anchor="middle">TOP-UP</text></svg>
