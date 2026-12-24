@@ -1,12 +1,12 @@
 {
-  "name": "FileBox",
-  "short_name": "FileBox",
+  "name": "GameCharge - شحن الألعاب",
+  "short_name": "GameCharge",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f8ff",
-  "theme_color": "#1769ff",
-  "description": "ارفع ملفاتك وشاركها بسهولة"
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "متجر شحن Silkroad Online وPUBG Mobile"
 }
