@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".42" stop-color="#f5b942"/><stop offset="1" stop-color="#b96b08"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="900" height="260" rx="28" fill="#080b12"/><rect x="5" y="5" width="890" height="250" rx="24" fill="none" stroke="url(#g)" stroke-width="4"/>
+<g filter="url(#glow)" fill="url(#g)" stroke="#6e4309" stroke-width="2" stroke-linejoin="round"><path d="M90 94 115 36l53 43 52-63 52 63 53-43 25 58-29 16H119z"/><path d="M142 115h166v25H142z"/></g>
+<g transform="translate(151 91)" fill="#10141c" stroke="url(#g)" stroke-width="7"><path d="M18 42Q0 42 4 64l9 45q4 18 23 8l28-19h50l28 19q19 10 23-8l9-45q4-22-14-22z"/><path d="M48 55v35M30 73h36" stroke-linecap="round"/><circle cx="132" cy="66" r="7" fill="#f5b942"/><circle cx="151" cy="84" r="7" fill="#f5b942"/></g>
+<text x="620" y="103" fill="url(#g)" font-family="Arial,sans-serif" font-size="68" font-weight="900" text-anchor="middle" letter-spacing="2">ELITE</text>
+<text x="620" y="174" fill="#f6f7fb" font-family="Arial,sans-serif" font-size="66" font-weight="900" text-anchor="middle" letter-spacing="1">TOP-UP</text>
+<path d="M390 192H850" stroke="url(#g)" stroke-width="3"/><text x="620" y="226" fill="#f5b942" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">SILKROAD  •  PUBG MOBILE</text>
+</svg>
