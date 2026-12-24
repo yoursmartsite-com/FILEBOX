@@ -1,0 +1,12 @@
+{
+  "name": "FileBox",
+  "short_name": "FileBox",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8ff",
+  "theme_color": "#1769ff",
+  "description": "ارفع ملفاتك وشاركها بسهولة"
+}
