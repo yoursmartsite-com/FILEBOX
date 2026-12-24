@@ -1,7 +1,7 @@
 const CACHE='elite-topup-pwa-v9';
 const CORE=['./','./index.html','./manifest.webmanifest','./pwa-icon.svg','./logo.svg'];
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>{}));
 });
 self.addEventListener('message',event=>{
   if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();
