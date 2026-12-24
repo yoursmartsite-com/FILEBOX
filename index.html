@@ -153,7 +153,15 @@ function adminLoginUI(){
  $('modalBg').classList.add('show');
  $('adminLogin').onclick=async()=>{
   const btn=$('adminLogin');btn.disabled=true;btn.textContent='جارٍ الدخول…';
-  try{adminOpenAfterLogin=true;await signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPass').value);toast('تم التحقق من بيانات الدخول…');}
+  try{
+   const credential=await signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPass').value);
+   const token=await getIdTokenResult(credential.user,true);
+   const allowed=credential.user.uid===ADMIN_UID||credential.user.email===OWNER_EMAIL||token.claims.zeinRahafStoreAdmin===true;
+   if(!allowed){adminOpenAfterLogin=false;toast('تم تسجيل الدخول، لكن البريد ده مش مُسجّل كمدير.');return;}
+   isAdmin=true;user=credential.user;adminOpenAfterLogin=false;
+   addAdminNav();$('adminNav').hidden=false;$('adminLoginBtn').textContent='🛡️ لوحة الإدارة';
+   closeModal();tab('admin');toast('تم فتح لوحة الإدارة بنجاح.');
+  }
   catch(e){adminOpenAfterLogin=false;toast('فشل الدخول: '+friendly(e));}
   finally{btn.disabled=false;btn.textContent='دخول الإدارة';}
  };
